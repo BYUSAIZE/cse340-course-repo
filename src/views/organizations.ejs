@@ -8,7 +8,9 @@
         community development, sustainability, and support across various sectors.
     </p>
 
-    <p><a href="/new-organization">Add New Organization</a></p>
+       <% if (user && user.role === 'admin') { %>
+        <p><a href="/new-organization">Add New Organization</a></p>
+    <% } %>
 
     <div class="org-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
 

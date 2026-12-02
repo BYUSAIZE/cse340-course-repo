@@ -5,7 +5,9 @@
 
     <p>Explore our service project categories.</p>
 
-    <p><a href="/new-category">Add New Category</a></p>
+      <% if (user && user.role === 'admin') { %>
+        <p><a href="/new-category">Add New Category</a></p>
+    <% } %>
 
     <ul>
         <% categories.forEach(category => { %>

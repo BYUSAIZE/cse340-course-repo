@@ -1,5 +1,7 @@
 import express from 'express';
 
+import { requireLogin, requireRole } from '../middleware/auth.js';
+
 import {
     categoryValidation,
     buildCategoriesPage,
@@ -18,16 +20,16 @@ router.get('/', buildCategoriesPage);
 // Display one category
 router.get('/:id', buildCategoryPage);
 
-// Create and edit routes, mounted at the site root in server.js
+// Create and edit routes (admin only), mounted at the site root in server.js
 const categoryFormRouter = express.Router();
 
 // Create a new category
-categoryFormRouter.get('/new-category', buildNewCategoryPage);
-categoryFormRouter.post('/new-category', categoryValidation, processNewCategory);
+categoryFormRouter.get('/new-category', requireLogin, requireRole('admin'), buildNewCategoryPage);
+categoryFormRouter.post('/new-category', requireLogin, requireRole('admin'), categoryValidation, processNewCategory);
 
 // Edit an existing category
-categoryFormRouter.get('/edit-category/:id', buildEditCategoryPage);
-categoryFormRouter.post('/edit-category/:id', categoryValidation, processEditCategory);
+categoryFormRouter.get('/edit-category/:id', requireLogin, requireRole('admin'), buildEditCategoryPage);
+categoryFormRouter.post('/edit-category/:id', requireLogin, requireRole('admin'), categoryValidation, processEditCategory);
 
 export default router;
 export { categoryFormRouter };

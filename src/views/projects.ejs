@@ -5,7 +5,9 @@
 
     <h2>Upcoming Service Projects</h2>
 
-    <p><a href="/new-project">Add New Service Project</a></p>
+      <% if (user && user.role === 'admin') { %>
+        <p><a href="/new-project">Add New Service Project</a></p>
+    <% } %>
 
     <% if (projects.length > 0) { %>
         <ul>

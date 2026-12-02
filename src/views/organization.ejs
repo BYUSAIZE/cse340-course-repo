@@ -3,7 +3,9 @@
 <main class="container">
     <h1><%= organization.name %></h1>
 
-    <p><a href="/edit-organization/<%= organization.organization_id %>">Edit Organization</a></p>
+       <% if (user && user.role === 'admin') { %>
+        <p><a href="/edit-organization/<%= organization.organization_id %>">Edit Organization</a></p>
+    <% } %>
 
     <section>
         <h2>About the Organization</h2>
