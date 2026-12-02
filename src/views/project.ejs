@@ -3,7 +3,9 @@
 <main class="container">
     <h1><%= project.title %></h1>
 
-        <% if (user && user.role === 'admin') { %>
+    <%- include('partials/flash') %>
+
+    <% if (user && user.role === 'admin') { %>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
     <% } %>
 
@@ -29,6 +31,28 @@
             </a>
         </p>
     </section>
+
+    <% if (user) { %>
+        <section>
+            <h2>Volunteer</h2>
+
+            <% if (isVolunteering) { %>
+                <p>You are volunteering for this project.</p>
+
+                <form action="/project/<%= project.project_id %>/unvolunteer" method="post" class="inline-form">
+                    <input type="hidden" name="returnTo" value="project">
+                    <button type="submit">Remove Me as a Volunteer</button>
+                </form>
+            <% } else { %>
+                <p>Interested in helping with this project?</p>
+
+                <form action="/project/<%= project.project_id %>/volunteer" method="post" class="inline-form">
+                    <input type="hidden" name="returnTo" value="project">
+                    <button type="submit">Volunteer for This Project</button>
+                </form>
+            <% } %>
+        </section>
+    <% } %>
 
     <section>
         <h2>Project Categories</h2>

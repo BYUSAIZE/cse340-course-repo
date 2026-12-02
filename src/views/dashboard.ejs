@@ -7,14 +7,49 @@
 
     <p>Welcome, <%= user.name %>. You are logged in as <strong><%= user.role %></strong>.</p>
 
-    <ul>
-        <li><a href="/organizations">Organizations</a></li>
-        <li><a href="/projects">Service Projects</a></li>
-        <li><a href="/categories">Categories</a></li>
-        <% if (user.role === 'admin') { %>
-            <li><a href="/users">View Registered Users</a></li>
+    <section>
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length > 0) { %>
+            <ul class="volunteer-list">
+                <% volunteerProjects.forEach(project => { %>
+                    <li>
+                        <%= new Date(project.project_date).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        }) %>:
+
+                        <a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
+
+                        (<em><%= project.organization_name %></em>)
+
+                        <form action="/project/<%= project.project_id %>/unvolunteer" method="post" class="inline-form">
+                            <input type="hidden" name="returnTo" value="dashboard">
+                            <button type="submit" aria-label="Remove yourself as a volunteer from <%= project.title %>">Remove</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>You have not signed up to volunteer for any projects yet. <a href="/projects">Browse service projects</a>.</p>
         <% } %>
-    </ul>
+    </section>
+
+    <section>
+        <h2>Explore</h2>
+
+        <ul>
+            <li><a href="/organizations">Organizations</a></li>
+            <li><a href="/projects">Service Projects</a></li>
+            <li><a href="/categories">Categories</a></li>
+            <% if (user.role === 'admin') { %>
+                <li><a href="/users">View Registered Users</a></li>
+            <% } %>
+        </ul>
+    </section>
 </main>
 
 <%- include('partials/footer') %>

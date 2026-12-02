@@ -280,3 +280,20 @@ footer p {
     gap: 0.5rem;
     margin: 0.35rem 0;
 }
+.inline-form {
+    display: inline;
+}
+
+.volunteer-list li {
+    margin: 0.75rem 0;
+}
+
+.volunteer-list .inline-form {
+    margin-left: 0.75rem;
+}
+
+.inline-form button {
+    padding: 0.35rem 0.8rem;
+    font-size: 1rem;
+    cursor: pointer;
+}

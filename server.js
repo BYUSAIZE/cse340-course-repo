@@ -6,6 +6,7 @@ import homeRoute from './src/routes/homeRoute.js';
 import authRoute from './src/routes/authRoute.js';
 import categoryRoute, { categoryFormRouter } from './src/routes/categoryRoute.js';
 import projectRoute, { projectFormRouter } from './src/routes/projectRoute.js';
+import volunteerRoute from './src/routes/volunteerRoute.js';
 import organizationRoute, { organizationFormRouter } from './src/routes/organizationRoute.js';
 
 import express from 'express';
@@ -68,6 +69,7 @@ app.use('/', organizationFormRouter);
 // Project routes
 app.use('/projects', projectRoute);
 app.use('/project', projectRoute);
+app.use('/project', volunteerRoute);
 app.use('/', projectFormRouter);
 
 // Category routes

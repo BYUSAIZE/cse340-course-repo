@@ -10,6 +10,7 @@ import {
 
 import { getAllCategories, getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isVolunteer } from '../models/volunteers.js';
 
 // Checkboxes send nothing, one string, or an array: always return an array of valid IDs
 const parseCategoryIds = (value) => {
@@ -81,12 +82,18 @@ const buildProjectPage = async (req, res, next) => {
         // Retrieve categories belonging to this project
         const categories = await getCategoriesByProjectId(projectId);
 
+        // Only logged-in users can volunteer, so only check for them
+        const isVolunteering = req.session.user
+            ? await isVolunteer(req.session.user.user_id, projectId)
+            : false;
+
         const title = project.title;
 
         res.render('project', {
             title,
             project,
-            categories
+            categories,
+            isVolunteering
         });
     } catch (error) {
         next(error);
